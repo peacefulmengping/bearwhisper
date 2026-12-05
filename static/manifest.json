@@ -1,0 +1,16 @@
+{
+  "name": "BearWhisper · 小熊听听",
+  "short_name": "小熊听听",
+  "description": "Waldorf-inspired screen-free multilingual bedtime storybook music box for ages 1–7",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    {
+      "src": "/static/art/hero_bear_rainbow.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

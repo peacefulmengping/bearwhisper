@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <title>小熊听听 · BearWhisper — Waldorf Multilingual Bedtime Storybox</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+
+    <!-- 1. HERO STORYBOOK THEATER -->
+    <section class="hero-theater">
+      <div class="hero-art-wrap">
+        <img
+          src="/static/art/hero_bear_rainbow.jpg"
+          alt="BearWhisper Waldorf Needle-Felted Bear"
+          class="hero-art-img"
+        />
+        <div class="hero-fade"></div>
+        <div class="hero-topbar">
+          <span id="apiStatusPill" class="status-pill">✨ Gemini 4 · 3.8 TTS</span>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <button id="btnUiLang" type="button" class="status-pill" style="cursor:pointer;">🌐 EN</button>
+            <button id="btnTopNight" type="button" class="hero-night-btn">🌙 熄屏</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-title-block">
+        <h1 id="brandTitle" class="serif">小熊听听 · BearWhisper</h1>
+        <p id="brandTagline">把家里的纸质绘本，轻轻织成 1–7 岁多语晚安故事</p>
+      </div>
+    </section>
+
+    <!-- 2. WOODEN NURSERY BOOKSHELF -->
+    <section>
+      <div class="section-head">
+        <h2 class="serif"><span>📚</span><span id="lblBookshelf">今晚读哪一本？</span></h2>
+        <span id="lblBookshelfHint" class="section-hint">点封面即选 · 或拍家里绘本</span>
+      </div>
+
+      <div id="bookshelfRow" class="bookshelf-row">
+        <button id="btnCameraTile" type="button" class="book-tile camera-tile">
+          <span class="cam-icon">📸</span>
+          <span id="lblCamera" class="cam-label">拍绘本</span>
+          <span id="camCountHint" class="cam-sub">1–20 页</span>
+        </button>
+      </div>
+      <div class="wood-shelf-lip"></div>
+
+      <!-- Photo Upload Drawer -->
+      <div id="photoDrawer" class="felt-card hidden" style="margin-top: 14px;">
+        <div id="dropzone" class="dropzone">
+          <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+          <div style="font-size: 28px; margin-bottom: 4px;">📖 📸</div>
+          <div id="lblDropTitle" style="font-size: 14px; font-weight: 700;">拍下绘本对开页（支持 1–20 张）</div>
+          <div id="lblDropHint" class="section-hint" style="margin-top: 3px;">平摊拍左右两页 · 自动无感压缩</div>
+        </div>
+        <div id="photoCountRow" class="section-hint" style="margin-top: 8px;"></div>
+        <div id="thumbsGrid" class="thumbs-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. GRIMM'S PASTEL RAINBOW AGE STEPPING STONES + 5 LANGUAGES -->
+    <section class="felt-card">
+      <div class="section-head" style="margin-bottom: 0; padding: 0;">
+        <h2 class="serif"><span>🌈</span><span id="lblAgeTitle">宝贝岁数</span></h2>
+        <span id="stageBadge" class="stage-pill">5–6 岁 · 一句一译声音游戏</span>
+      </div>
+
+      <div id="rainbowAges" class="rainbow-grid"></div>
+
+      <div class="ribbon-row">
+        <div class="lang-group" id="langRibbon">
+          <span id="lblLangPrefix" style="font-size: 12.5px; font-weight: 700; color: var(--muted);">🌍 中文 +</span>
+        </div>
+        <input
+          id="childNameInput"
+          class="nickname-input"
+          type="text"
+          placeholder="🧸 宝贝小名（选填）"
+          maxlength="20"
+        />
+      </div>
+    </section>
+
+    <!-- 4. NEEDLE-FELTED WOOL VOICE THEATER -->
+    <section class="felt-card">
+      <div class="section-head" style="margin-bottom: 0; padding: 0;">
+        <h2 class="serif"><span>🎙️</span><span id="lblVoiceTitle">谁来轻声讲述？</span></h2>
+        <div class="mode-toggle">
+          <button id="btnModeSolo" type="button" class="mode-btn active" data-mode="story">📖 单人讲</button>
+          <button id="btnModeDuo" type="button" class="mode-btn" data-mode="podcast">💬 亲子对话</button>
+        </div>
+      </div>
+
+      <div id="voiceMedallions" class="voice-medallions">
+        <button type="button" class="medallion-btn active" data-voice="warm_mama">
+          <div class="medallion-ring">
+            <img src="/static/art/voice_mama.jpg" alt="Warm Mama" class="medallion-img" />
+          </div>
+          <span id="vNameMama" class="medallion-name">温柔妈妈</span>
+        </button>
+
+        <button type="button" class="medallion-btn" data-voice="replicated_mama">
+          <div class="medallion-ring">
+            <div class="medallion-clone-bg">✨🎤</div>
+          </div>
+          <span id="vNameClone" class="medallion-name">录我的声音</span>
+        </button>
+
+        <button type="button" class="medallion-btn" data-voice="bubble_piglet">
+          <div class="medallion-ring">
+            <img src="/static/art/voice_piglet.jpg" alt="Bubble Piglet" class="medallion-img crop-frame" />
+          </div>
+          <span id="vNamePiglet" class="medallion-name">小猪泡泡</span>
+        </button>
+
+        <button type="button" class="medallion-btn" data-voice="brave_pup">
+          <div class="medallion-ring">
+            <img src="/static/art/voice_pup.jpg" alt="Brave Pup" class="medallion-img crop-frame" />
+          </div>
+          <span id="vNamePup" class="medallion-name">小狗旺旺</span>
+        </button>
+      </div>
+
+      <!-- Stateless Mom Voice Replication Drawer -->
+      <div id="replicationDrawer" class="replication-drawer hidden">
+        <div id="lblRepTitle" style="font-size: 13.5px; font-weight: 700; color: #7a4f13;">🎙️ 15 秒安全复刻「妈妈原声」（仅限成年人本人 · 不留存服务器）</div>
+        <div class="consent-quote">
+          <span id="lblConsentLead">授权朗读：</span><span id="consentTextDisplay">我是此声音的拥有者并授权谷歌使用此声音创建语音合成模型</span>
+        </div>
+        <div class="rec-controls">
+          <button id="btnRecSample" type="button" class="btn btn-soft">🎤 1. 录 10–15 秒样本</button>
+          <span id="sampleStatus" class="section-hint">未录制</span>
+        </div>
+        <audio id="samplePreview" class="hidden" controls style="height:32px; margin-top:6px; width:100%;"></audio>
+
+        <div class="rec-controls">
+          <button id="btnRecConsent" type="button" class="btn btn-soft">🛡️ 2. 录上方授权语</button>
+          <span id="consentStatus" class="section-hint">未录制</span>
+        </div>
+        <audio id="consentPreview" class="hidden" controls style="height:32px; margin-top:6px; width:100%;"></audio>
+
+        <div class="rec-controls">
+          <button id="btnCreateVoiceKey" type="button" class="btn btn-amber" style="padding:7px 15px; font-size:12.5px;" disabled>✨ 提炼妈妈声纹</button>
+          <span id="voiceKeyStatus" class="section-hint"></span>
+        </div>
+      </div>
+
+      <div id="scriptStatus" class="toast hidden"></div>
+    </section>
+
+    <!-- 5. MOM REVIEW & AUDIO PLAYER CARD -->
+    <section id="reviewSection" class="felt-card hidden">
+      <div class="section-head" style="margin-bottom: 4px; padding: 0;">
+        <h2 id="scriptTitle" class="serif">📖 故事稿确认</h2>
+        <button id="btnSynthesize" type="button" class="btn btn-amber">🔊 合成睡前音频</button>
+      </div>
+      <div id="scriptSummary" class="section-hint"></div>
+      <div id="guardrailStrip" class="guardrail-row"></div>
+      <div id="turnsList" class="turns-scroll"></div>
+      <div id="audioStatus" class="toast hidden"></div>
+
+      <!-- Bedtime Audio Player Strip -->
+      <div id="playerStrip" class="audio-strip hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong id="playerTitle" class="serif" style="font-size: 16px;">今晚的故事已准备好</strong>
+          <button id="btnCandleMode" type="button" class="btn btn-amber" style="padding:6px 13px; font-size:12px;">🌙 熄屏哄睡</button>
+        </div>
+        <audio id="audioPlayer" controls></audio>
+        <div class="audio-tools">
+          <label style="font-size:12px; color:#d8c4ab;">
+            <span id="lblSpeed">语速</span>
+            <select id="speedSelect" style="background:#2d241c; color:#f6ead9; border:1px solid #4d3e30; border-radius:8px; padding:3px 7px; margin-left:4px;">
+              <option value="0.85">0.85x</option>
+              <option value="0.95">0.95x</option>
+              <option value="1.0" selected>1.0x</option>
+              <option value="1.08">1.08x</option>
+            </select>
+          </label>
+          <a id="btnDownloadAudio" class="btn btn-ghost-dark" download="bearwhisper_story.wav">⬇️ 保存音频</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FLOATING WOODEN MUSIC-BOX DOCK -->
+  <div class="dock-wrap">
+    <div class="music-dock">
+      <div class="dock-left">
+        <div class="dock-avatar">
+          <img id="dockCoverImg" src="/static/art/book_goats.jpg" alt="Selected Book" />
+        </div>
+        <div class="dock-text">
+          <div id="dockTitle" class="dock-title">三只山羊 · 5–6岁 · 中英</div>
+          <div id="dockSub" class="dock-sub">✓ 华德福零说教 · 温柔妈妈</div>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button id="btnDockNight" type="button" class="btn btn-ghost-dark" title="Bedtime Mode">🌙</button>
+        <button id="btnGenerateScript" type="button" class="btn btn-sage">✨ 生成故事</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STARRY CANDLELIGHT SCREEN-FREE OVERLAY -->
+  <div id="bedtimeOverlay" class="night-overlay hidden">
+    <div id="candlePlayBtn" class="candle-orb" title="Play / Pause">
+      <img src="/static/art/book_goodnight_bear.jpg" alt="Goodnight Bear" />
+    </div>
+    <h2 id="overlayTitle" class="serif" style="margin:0 0 8px; font-size:23px;">晚安，宝贝</h2>
+    <p id="overlayHint" style="margin:0 0 26px; font-size:13px; color:#b29e86; max-width:300px;">
+      点击小熊暂停或继续 · 手机扣放床头，只留温柔声音
+    </p>
+    <button id="btnExitCandle" type="button" class="btn btn-ghost-dark" style="padding:8px 20px;">退出护眼模式</button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
