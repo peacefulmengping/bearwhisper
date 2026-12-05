@@ -3,6 +3,8 @@
 **Waldorf-inspired, screen-free multilingual bedtime storytelling for children aged 1–7.**  
 Built with **Google Antigravity**, **Gemini 4 (`gemini-4-hydrogen`)**, and **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`)** for *Just Build Lah! with Gemini 4*.
 
+- **Live Demo (Google Cloud Run)**: https://bearwhisper-220503764990.asia-southeast1.run.app
+
 ## Why BearWhisper?
 Inspired by my 5-year-old son (小尘 / Ci'en) and 1-year-old daughter (小平子 / Cining):
 - **Real picture books, not AI hallucinations**: Moms snap 1–20 open book spreads (covering up to a full 40-page picture book) or choose from our copyright-safe Waldorf starter library.
